@@ -10,3 +10,13 @@ updates:
       labels:
           - dependencies
           - github_actions
+
+    - package-ecosystem: composer
+      directory: /
+      schedule:
+          interval: weekly
+      open-pull-requests-limit: 0
+      cooldown:
+          default-days: 7
+      labels:
+          - dependencies
