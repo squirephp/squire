@@ -86,6 +86,32 @@ class ModelTest extends TestCase
         $this->assertEquals('es', Models\Foo::first()->lang);
     }
 
+    public function test_extended_models_use_the_sources_of_their_parent(): void
+    {
+        Repository::registerSource(Models\Foo::class, 'en', __DIR__ . '/data/foo-en.csv');
+        Repository::registerSource(Models\Foo::class, 'es', __DIR__ . '/data/foo-es.csv');
+
+        App::setLocale('en');
+        Models\ExtendedFoo::clearBootedModels();
+        $this->assertEquals(2, Models\ExtendedFoo::count());
+        $this->assertInstanceOf(Models\ExtendedFoo::class, Models\ExtendedFoo::first());
+        $this->assertEquals('en', Models\ExtendedFoo::first()->lang);
+
+        Models\ExtendedFoo::clearBootedModels();
+
+        App::setLocale('es');
+        $this->assertEquals('es', Models\ExtendedFoo::first()->lang);
+    }
+
+    public function test_extended_models_can_register_their_own_sources(): void
+    {
+        Repository::registerSource(Models\Foo::class, 'en', __DIR__ . '/data/foo-en.csv');
+        Repository::registerSource(Models\ExtendedFoo::class, 'es', __DIR__ . '/data/foo-es.csv');
+
+        $this->assertSame(['en'], array_keys(Repository::getSources(Models\Foo::class)));
+        $this->assertSame(['es'], array_keys(Repository::getSources(Models\ExtendedFoo::class)));
+    }
+
     public function test_can_format_usd(): void
     {
         $this->assertSame('$5.00', Currency::find('usd')->format(500));
