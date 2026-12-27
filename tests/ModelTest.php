@@ -3,6 +3,7 @@
 namespace Squire\Tests;
 
 use Illuminate\Support\Facades\App;
+use Squire\Exceptions\SourceNotFoundException;
 use Squire\Models\Airline;
 use Squire\Models\Airport;
 use Squire\Models\Continent;
@@ -110,6 +111,14 @@ class ModelTest extends TestCase
 
         $this->assertSame(['en'], array_keys(Repository::getSources(Models\Foo::class)));
         $this->assertSame(['es'], array_keys(Repository::getSources(Models\ExtendedFoo::class)));
+    }
+
+    public function test_classes_that_are_not_installed_have_no_sources(): void
+    {
+        $this->assertFalse(Repository::sourceIsRegistered('Squire\\Models\\NotInstalled'));
+
+        $this->expectException(SourceNotFoundException::class);
+        Repository::getSources('Squire\\Models\\NotInstalled');
     }
 
     public function test_can_format_usd(): void

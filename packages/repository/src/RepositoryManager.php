@@ -84,12 +84,12 @@ class RepositoryManager
      */
     protected function resolveSourceName(string $name): string
     {
-        for ($class = $name; $class; $class = get_parent_class($class)) {
-            if (array_key_exists($class, $this->sources)) {
-                return $class;
-            }
+        $class = $name;
+
+        while ($class && ! array_key_exists($class, $this->sources)) {
+            $class = class_exists($class) ? get_parent_class($class) : false;
         }
 
-        return $name;
+        return $class ?: $name;
     }
 }
