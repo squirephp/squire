@@ -32,6 +32,8 @@ class RepositoryManager
 
     public function sourceIsRegistered(string $name, ?string $locale = null): bool
     {
+        $name = $this->resolveSourceName($name);
+
         if (! $locale) {
             return array_key_exists($name, $this->sources);
         }
@@ -58,11 +60,13 @@ class RepositoryManager
             return $this->sources;
         }
 
-        if (! $this->sourceIsRegistered($name) || ! count($this->sources[$name])) {
+        $sourceName = $this->resolveSourceName($name);
+
+        if (! $this->sourceIsRegistered($sourceName) || ! count($this->sources[$sourceName])) {
             throw new SourceNotFoundException($name);
         }
 
-        return $this->sources[$name];
+        return $this->sources[$sourceName];
     }
 
     public function fetchDataFromSource($source): array
@@ -72,10 +76,20 @@ class RepositoryManager
 
     public function registerSource(string $name, string $locale, string $path): void
     {
-        if (! $this->sourceIsRegistered($name)) {
-            $this->sources[$name] = [];
+        $this->sources[$name][$locale] = realpath($path);
+    }
+
+    /**
+     * Models that extend another model use its sources, unless they have registered their own.
+     */
+    protected function resolveSourceName(string $name): string
+    {
+        $class = $name;
+
+        while ($class && ! array_key_exists($class, $this->sources)) {
+            $class = class_exists($class) ? get_parent_class($class) : false;
         }
 
-        $this->sources[$name][$locale] = realpath($path);
+        return $class ?: $name;
     }
 }
