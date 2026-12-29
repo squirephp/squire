@@ -73,6 +73,31 @@ class ModelTest extends TestCase
         $this->assertSame([], $deprecations);
     }
 
+    public function test_models_use_an_in_memory_database_when_the_cache_cannot_be_written(): void
+    {
+        Repository::registerSource(Models\Foo::class, 'en', __DIR__ . '/data/foo-en.csv');
+
+        $cacheDirectory = sys_get_temp_dir() . '/squire-' . uniqid();
+        $cachePath = "{$cacheDirectory}/squire-squire-tests-models-foo-en.sqlite";
+        mkdir("{$cachePath}/blocked", recursive: true);
+        touch($cachePath, 1);
+        config(['squire.cache-path' => $cacheDirectory]);
+
+        try {
+            App::setLocale('en');
+            Models\Foo::clearBootedModels();
+
+            $this->assertEquals(2, Models\Foo::count());
+            $this->assertEquals('en', Models\Foo::first()->lang);
+            $this->assertSame(['squire-squire-tests-models-foo-en.sqlite'], array_values(array_diff(scandir($cacheDirectory), ['.', '..'])));
+        } finally {
+            Models\Foo::clearBootedModels();
+            rmdir("{$cachePath}/blocked");
+            rmdir($cachePath);
+            rmdir($cacheDirectory);
+        }
+    }
+
     public function test_can_translate_models(): void
     {
         Repository::registerSource(Models\Foo::class, 'en', __DIR__ . '/data/foo-en.csv');

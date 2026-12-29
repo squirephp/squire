@@ -9,6 +9,8 @@ use Illuminate\Database\SQLiteConnection;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use ReflectionClass;
+use RuntimeException;
+use Throwable;
 
 abstract class Model extends Eloquent\Model
 {
@@ -28,11 +30,15 @@ abstract class Model extends Eloquent\Model
         }
 
         if (static::isCacheable()) {
-            static::cache([
-                Repository::getLocale(static::class),
-            ]);
+            try {
+                static::cache([
+                    Repository::getLocale(static::class),
+                ]);
 
-            return;
+                return;
+            } catch (Throwable) {
+                // If the cache cannot be written, such as when another process is replacing it, use an in-memory database instead.
+            }
         }
 
         static::setSqliteConnection(':memory:');
@@ -110,16 +116,42 @@ abstract class Model extends Eloquent\Model
             ->each(function (string $locale): void {
                 $cachePath = static::getCachePath($locale);
 
-                file_put_contents($cachePath, '');
+                // Build the cache in a temporary file and move it into place, so other processes never read a partial cache.
+                $temporaryPath = $cachePath . '.' . Str::random(8) . '.tmp';
+
+                try {
+                    if (file_put_contents($temporaryPath, '') === false) {
+                        throw new RuntimeException("Unable to write Squire cache [{$temporaryPath}].");
+                    }
+
+                    static::setSqliteConnection($temporaryPath);
+
+                    static::migrate($locale);
+
+                    $modelUpdatedAt = static::getModelUpdatedAt();
+                    $sourceUpdatedAt = static::getSourceUpdatedAt($locale);
+
+                    touch($temporaryPath, $modelUpdatedAt >= $sourceUpdatedAt ? $modelUpdatedAt : $sourceUpdatedAt);
+
+                    static::resolveConnection()->disconnect();
+
+                    if (! rename($temporaryPath, $cachePath)) {
+                        throw new RuntimeException("Unable to move Squire cache to [{$cachePath}].");
+                    }
+                } finally {
+                    $connection = static::$sqliteConnections[static::class] ?? null;
+
+                    if ($connection?->getDatabaseName() === $temporaryPath) {
+                        // SQLite locks open files on Windows, so they must be closed before they can be deleted.
+                        $connection->disconnect();
+                    }
+
+                    if (file_exists($temporaryPath)) {
+                        @unlink($temporaryPath);
+                    }
+                }
 
                 static::setSqliteConnection($cachePath);
-
-                static::migrate($locale);
-
-                $modelUpdatedAt = static::getModelUpdatedAt();
-                $sourceUpdatedAt = static::getSourceUpdatedAt($locale);
-
-                touch($cachePath, $modelUpdatedAt >= $sourceUpdatedAt ? $modelUpdatedAt : $sourceUpdatedAt);
             });
     }
 
