@@ -20,7 +20,7 @@ bb,1246,Bridgetown,bb,brb,na,bbd,🇧🇧,Barbados
 bd,880,Dhaka,bd,bgd,as,bdt,🇧🇩,Bangladés
 be,32,Brussels,be,bel,eu,eur,🇧🇪,Bélgica
 bf,226,Ouagadougou,bf,bfa,af,xof,🇧🇫,Burkina Faso
-bg,359,Sofia,bg,bgr,eu,bgn,🇧🇬,Bulgaria
+bg,359,Sofia,bg,bgr,eu,eur,🇧🇬,Bulgaria
 bh,973,Manama,bh,bhr,as,bhd,🇧🇭,Baréin
 bi,257,Gitega,bi,bdi,af,bif,🇧🇮,Burundi
 bj,229,Porto-Novo,bj,ben,af,xof,🇧🇯,Benín
@@ -34,7 +34,7 @@ bs,1242,Nassau,bs,bhs,na,bsd,🇧🇸,Bahamas
 bt,975,Thimphu,bt,btn,as,btn,🇧🇹,Bután
 bv,55,,bv,bvt,an,nok,🇧🇻,Isla Bouvet
 bw,267,Gaborone,bw,bwa,af,bwp,🇧🇼,Botsuana
-by,375,Minsk,by,blr,eu,byr,🇧🇾,Bielorrusia
+by,375,Minsk,by,blr,eu,byn,🇧🇾,Bielorrusia
 bz,501,Belmopan,bz,blz,na,bzd,🇧🇿,Belice
 ca,1,Ottawa,ca,can,na,cad,🇨🇦,Canadá
 cc,61,West Island,cc,cck,as,aud,🇨🇨,Islas Cocos
@@ -51,7 +51,7 @@ co,57,Bogota,co,col,sa,cop,🇨🇴,Colombia
 cr,506,San Jose,cr,cri,na,crc,🇨🇷,Costa Rica
 cu,53,Havana,cu,cub,na,cup,🇨🇺,Cuba
 cv,238,Praia,cv,cpv,af,cve,🇨🇻,Cabo Verde
-cw,599, Willemstad,cw,cuw,na,ang,🇨🇼,Curazao
+cw,599, Willemstad,cw,cuw,na,xcg,🇨🇼,Curazao
 cx,61,Flying Fish Cove,cx,cxr,as,aud,🇨🇽,Isla de Navidad
 cy,357,Nicosia,cy,cyp,eu,eur,🇨🇾,Chipre
 cz,420,Prague,cz,cze,eu,czk,🇨🇿,Chequia
@@ -96,7 +96,7 @@ gy,592,Georgetown,gy,guy,sa,gyd,🇬🇾,Guyana
 hk,852,Hong Kong,hk,hkg,as,hkd,🇭🇰,RAE de Hong Kong (China)
 hm,672,,hm,hmd,oc,,🇦🇺,Islas Heard y McDonald
 hn,504,Tegucigalpa,hn,hnd,na,hnl,🇭🇳,Honduras
-hr,385,Zagreb,hr,hrv,eu,hrk,🇭🇷,Croacia
+hr,385,Zagreb,hr,hrv,eu,eur,🇭🇷,Croacia
 ht,509,Port-au-Prince,ht,hti,na,htg,🇭🇹,Haití
 hu,36,Budapest,hu,hun,eu,huf,🇭🇺,Hungría
 id,62,Jakarta,id,idn,as,idr,🇮🇩,Indonesia
@@ -131,7 +131,7 @@ li,423,Vaduz,li,lie,eu,chf,🇱🇮,Liechtenstein
 lk,94,Colombo,lk,lka,as,lkr,🇱🇰,Sri Lanka
 lr,231,Monrovia,lr,lbr,af,lrd,🇱🇷,Liberia
 ls,266,Maseru,ls,lso,af,lsl,🇱🇸,Lesoto
-lt,370,Vilnius,lt,ltu,eu,ltl,🇱🇹,Lituania
+lt,370,Vilnius,lt,ltu,eu,eur,🇱🇹,Lituania
 lu,352,Luxembourg,lu,lux,eu,eur,🇱🇺,Luxemburgo
 lv,371,Riga,lv,lva,eu,eur,🇱🇻,Letonia
 ly,218,Tripolis,ly,lby,af,lyd,🇱🇾,Libia
@@ -149,7 +149,7 @@ mn,976,Ulan Bator,mn,mng,as,mnt,🇲🇳,Mongolia
 mo,853,Macao,mo,mac,as,mop,🇲🇴,RAE de Macao (China)
 mp,1670,Saipan,mp,mnp,oc,usd,🇲🇵,Islas Marianas del Norte
 mq,596,Fort-de-France,mq,mtq,na,eur,🇲🇶,Martinica
-mr,222,Nouakchott,mr,mrt,af,mro,🇲🇷,Mauritania
+mr,222,Nouakchott,mr,mrt,af,mru,🇲🇷,Mauritania
 ms,1664,Plymouth,ms,msr,na,xcd,🇲🇸,Montserrat
 mt,356,Valletta,mt,mlt,eu,eur,🇲🇹,Malta
 mu,230,Port Louis,mu,mus,af,mur,🇲🇺,Mauricio
@@ -201,15 +201,15 @@ sh,290,Jamestown,sh,shn,af,shp,🇸🇭,Santa Elena
 si,386,Ljubljana,si,svn,eu,eur,🇸🇮,Eslovenia
 sj,47,Longyearbyen,sj,sjm,eu,nok,🇸🇯,Svalbard y Jan Mayen
 sk,421,Bratislava,sk,svk,eu,eur,🇸🇰,Eslovaquia
-sl,232,Freetown,sl,sle,af,sll,🇸🇱,Sierra Leona
+sl,232,Freetown,sl,sle,af,sle,🇸🇱,Sierra Leona
 sm,378,San Marino,sm,smr,eu,eur,🇸🇲,San Marino
 sn,221,Dakar,sn,sen,af,xof,🇸🇳,Senegal
 so,252,Mogadishu,so,som,af,sos,🇸🇴,Somalia
 sr,597,Paramaribo,sr,sur,sa,srd,🇸🇷,Surinam
 ss,211,Juba,ss,ssd,af,ssp,🇸🇸,Sudán del Sur
-st,239,Sao Tome,st,stp,af,std,🇸🇹,Santo Tomé y Príncipe
+st,239,Sao Tome,st,stp,af,stn,🇸🇹,Santo Tomé y Príncipe
 sv,503,San Salvador,sv,slv,na,usd,🇸🇻,El Salvador
-sx,599,Philipsburg,sx,sxm,na,ang,🇸🇽,Sint Maarten
+sx,599,Philipsburg,sx,sxm,na,xcg,🇸🇽,Sint Maarten
 sy,963,Damascus,sy,syr,as,syp,🇸🇾,Siria
 sz,268,Mbabane,sz,swz,af,szl,🇸🇿,Esuatini
 tc,1649,Cockburn Town,tc,tca,na,usd,🇹🇨,Islas Turcas y Caicos
@@ -236,7 +236,7 @@ uy,598,Montevideo,uy,ury,sa,uyu,🇺🇾,Uruguay
 uz,998,Tashkent,uz,uzb,as,uzs,🇺🇿,Uzbekistán
 va,379,Vatican City,va,vat,eu,eur,🇻🇦,Ciudad del Vaticano
 vc,1784,Kingstown,vc,vct,na,xcd,🇻🇨,San Vicente y las Granadinas
-ve,58,Caracas,ve,ven,sa,vef,🇻🇪,Venezuela
+ve,58,Caracas,ve,ven,sa,ves,🇻🇪,Venezuela
 vg,1284,Road Town,vg,vgb,na,usd,🇻🇬,Islas Vírgenes Británicas
 vi,1340,Charlotte Amalie,vi,vir,na,usd,🇻🇮,Islas Vírgenes de EE. UU.
 vn,84,Hanoi,vn,vnm,as,vnd,🇻🇳,Vietnam
@@ -247,5 +247,5 @@ xk,383,Pristina,xk,xkx,eu,eur,🇽🇰,Kosovo
 ye,967,Sanaa,ye,yem,as,yer,🇾🇪,Yemen
 yt,262,Mamoudzou,yt,myt,af,eur,🇾🇹,Mayotte
 za,27,Pretoria,za,zaf,af,zar,🇿🇦,Sudáfrica
-zm,260,Lusaka,zm,zmb,af,zmk,🇿🇲,Zambia
-zw,263,Harare,zw,zwe,af,zwl,🇿🇼,Zimbabue
+zm,260,Lusaka,zm,zmb,af,zmw,🇿🇲,Zambia
+zw,263,Harare,zw,zwe,af,zwg,🇿🇼,Zimbabue

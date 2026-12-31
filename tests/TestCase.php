@@ -13,6 +13,7 @@ use Squire\CountriesDeServiceProvider;
 use Squire\CountriesEnServiceProvider;
 use Squire\CountriesEsServiceProvider;
 use Squire\CountriesFrServiceProvider;
+use Squire\CountriesPlServiceProvider;
 use Squire\CountriesServiceProvider;
 use Squire\CurrenciesEnServiceProvider;
 use Squire\CurrenciesServiceProvider;
@@ -51,6 +52,7 @@ class TestCase extends \Orchestra\Testbench\TestCase
             CountriesEnServiceProvider::class,
             CountriesEsServiceProvider::class,
             CountriesFrServiceProvider::class,
+            CountriesPlServiceProvider::class,
             CurrenciesServiceProvider::class,
             CurrenciesEnServiceProvider::class,
             GbCountiesServiceProvider::class,
