@@ -2,23 +2,36 @@
 
 namespace Squire\Tests;
 
-use PHPUnit\Framework\Attributes\DataProvider;
 use Squire\Models\Country;
 
 class CountriesTest extends TestCase
 {
-    public static function locales(): array
+    public function test_countries_use_current_currencies(): void
     {
-        return [['de'], ['en'], ['es'], ['fr'], ['pl']];
-    }
+        $expected = [
+            'bg' => 'eur',
+            'by' => 'byn',
+            'cw' => 'xcg',
+            'hr' => 'eur',
+            'lt' => 'eur',
+            'mr' => 'mru',
+            'sl' => 'sle',
+            'st' => 'stn',
+            'sx' => 'xcg',
+            've' => 'ves',
+            'zm' => 'zmw',
+            'zw' => 'zwg',
+        ];
 
-    #[DataProvider('locales')]
-    public function test_countries_do_not_use_withdrawn_currencies(string $locale): void
-    {
-        app()->setLocale($locale);
+        foreach (['de', 'en', 'es', 'fr', 'pl'] as $locale) {
+            app()->setLocale($locale);
+            Country::clearBootedModels();
 
-        $withdrawn = ['ang', 'bgn', 'byr', 'hrk', 'ltl', 'mro', 'sll', 'std', 'vef', 'zmk', 'zwl'];
-
-        $this->assertSame([], Country::query()->whereIn('currency_id', $withdrawn)->pluck('currency_id', 'id')->all());
+            $this->assertSame(
+                $expected,
+                Country::query()->whereIn('id', array_keys($expected))->orderBy('id')->pluck('currency_id', 'id')->all(),
+                "Unexpected country currencies for locale [{$locale}].",
+            );
+        }
     }
 }
